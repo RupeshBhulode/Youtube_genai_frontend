@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat History</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+
+   <div style="text-align: center;">
+    <img src="hi.png" alt="My Image" width="400" height="150" class="styled-img">
+</div>
+
+<style>
+    .styled-img {
+        border-radius: 5%;        /* makes it round */
+        border: 1px solid rgba(255, 255, 255, 0.5); /* light border */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);   /* blur effect */
+    }
+</style>
+
+
+
+
+  <button id="killBtn">End Session</button>
+    <button id="saveBtn">Upload URL</button>
+    
+    <div id="saveSection" style="display: none; margin-top: 20px;">
+        <input type="text" id="nameInput" placeholder="Enter Youtube URL">
+        <button id="sendBtn">Upload</button>
+    </div>
+    
+
+    
+
+
+
+  <div id="youtube"></div>
+
+  <div id="messageBox"></div>
+   
+  <h2 style="text-align:center; color:rgb(207, 221, 248);">Conversations</h2>
+
+  
+  <div class="chat-container" id="chatBox">
+    
+  </div>
+
+  <div class="input-area">
+    <input id="userInput" type="text" placeholder="Type your question..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="utils.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="youtube.js"></script>
+  
+  <script src="app.js"></script>
+
+  <script>
+  
+
+   const killBtn = document.getElementById('killBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const saveSection = document.getElementById('saveSection');
+        const nameInput = document.getElementById('nameInput');
+        const sendBtn = document.getElementById('sendBtn');
+        
+        
+
+
+
+        function hasData() {
+            return localStorage.getItem('savedName') !== null;
+        }
+
+
+
+        saveBtn.addEventListener('click', () => {
+            if (saveSection.style.display === 'none') {
+                saveSection.style.display = 'block';
+            } else {
+                saveSection.style.display = 'none';
+            }
+        });
+
+
+
+
+        function updateButtonVisibility() {
+            if (hasData()) {
+                saveBtn.style.display = 'none';
+                killBtn.style.display = 'inline-block';
+                saveSection.style.display = 'none';
+                
+            } else {
+                saveBtn.style.display = 'inline-block';
+                killBtn.style.display = 'none';
+                
+            }
+
+
+
+        }
+
+
+sendBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            if (name) {
+               
+                
+                localStorage.setItem('savedName', name);
+                handleSendUrl()
+
+                nameInput.value = '';
+                updateButtonVisibility();
+
+                // ✅ Re-render the thumbnail immediately
+        if (window.renderYoutubePreview) {
+            window.renderYoutubePreview();
+        }
+            }
+        });
+
+
+killBtn.addEventListener('click', () => {
+ handleKillSession()
+            localStorage.removeItem('savedName');
+            updateButtonVisibility();
+
+            // ✅ Re-render the thumbnail immediately
+        if (window.renderYoutubePreview) {
+            window.renderYoutubePreview();
+        }
+        });
+        
+        // Initialize button visibility on page load
+        updateButtonVisibility();
+
+
+
+      
+
+
+</script>
+
+</body>
+</html>
+
+
+
+
